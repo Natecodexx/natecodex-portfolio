@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Natecodex_ | Nathaniel, web developer in Abuja</title>
+    <meta
+      name="description"
+      content="Responsive websites for restaurants, cafés, salons and other businesses."
+    />
+    <link rel="icon" href="img/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#home">Natecodex<span>_</span></a>
+      <button
+        class="menu-btn"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label="Open menu"
+      >
+        <i></i><i></i><i></i>
+      </button>
+      <nav id="menu">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About Me</a>
+        <a href="#contact">Contact Me</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-text">
+          <h1>Hi, I’m Nathaniel, a full-fledged web developer!</h1>
+          <p>
+            I make well-designed, responsive web pages for all types of
+            businesses, from restaurants to cafés and even salons.
+          </p>
+          <div class="actions">
+            <a class="btn hand" href="#contact">Work with me!</a>
+            <a class="text-link" href="#projects">See my projects</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img class="back" src="img/restaurant.jpg" alt="" />
+          <img class="front" src="img/barbershop.jpg" alt="" />
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <h2 class="pill">My Projects</h2>
+
+        <article class="project">
+          <div class="shot">
+            <img
+              src="img/restaurant.jpg"
+              alt="Restaurant demo page with hero and menu cards"
+              width="1333"
+              height="610"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h3>Demo site for a restaurant</h3>
+            <p>A demo landing page for a restaurant, with features such as:</p>
+            <ul>
+              <li>WhatsApp “text me” button</li>
+              <li>Contact form</li>
+              <li>Gallery cards</li>
+              <li>Grid-style menu</li>
+            </ul>
+            <a
+              class="demo"
+              data-demo="restaurant"
+              hidden
+              target="_blank"
+              rel="noopener"
+              >View live site</a
+            >
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="shot">
+            <img
+              src="img/starrprep.jpg"
+              alt="StarrPrep home page with a flashcard and subject filters"
+              width="1335"
+              height="628"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h3>StarrPrep, an EdTech platform</h3>
+            <p>
+              A study marketplace for Nigerian students, with features such as:
+            </p>
+            <ul>
+              <li>Flashcards, quizzes and notes</li>
+              <li>Marketplace for study packs</li>
+              <li>Subject filters</li>
+              <li>Sign-up and log-in options</li>
+            </ul>
+            <a
+              class="demo"
+              data-demo="starrprep"
+              hidden
+              target="_blank"
+              rel="noopener"
+              >View live site</a
+            >
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="shot">
+            <img
+              src="img/barbershop.jpg"
+              alt="The Fade Room barbershop demo page"
+              width="1339"
+              height="637"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h3>Demo site for a barbershop</h3>
+            <p>A demo landing page for The Fade Room, with features such as:</p>
+            <ul>
+              <li>Booking buttons</li>
+              <li>Price list</li>
+              <li>Opening hours and phone number</li>
+              <li>Links to barbers and visit details</li>
+            </ul>
+            <a
+              class="demo"
+              data-demo="barbershop"
+              hidden
+              target="_blank"
+              rel="noopener"
+              >View live site</a
+            >
+          </div>
+        </article>
+      </section>
+
+      <section class="about" id="about">
+        <h2>About me</h2>
+        <p>
+          I’m a web developer in Abuja. I build clean pages that help local
+          businesses show what they offer and make it easy for customers to get
+          in touch, on a phone or a computer.
+        </p>
+      </section>
+
+      <section class="section" id="contact">
+        <h2 class="title">Contact Me</h2>
+        <form id="contact-form">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required />
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <button class="btn light" type="submit">Send via WhatsApp</button>
+          <p id="status" role="status"></p>
+        </form>
+        <a
+          class="btn whatsapp"
+          id="whatsapp"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          >Chat with me on WhatsApp</a
+        >
+      </section>
+    </main>
+
+    <footer>
+      <address>No. 11b, Duniya Close, Kurudu, Abuja, Nigeria</address>
+      <p>© <span id="year">2026</span> Natecodex_</p>
+    </footer>
+    <script src="js/script.js"></script>
+  </body>
+</html>
