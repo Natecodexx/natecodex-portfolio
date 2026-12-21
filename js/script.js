@@ -1,9 +1,9 @@
 // ===== EDIT THESE =====
 // WhatsApp number in international format, digits only, e.g. "2348012345678"
-const WHATSAPP_NUMBER = "2349015540730";
+const WHATSAPP_NUMBER = "2349130144415";
 // Paste live links here; the "View live site" link appears automatically
 const DEMOS = {
-  restaurant: "https://natecodex-project001.netlify.app",
+  restaurant: "https://natecodex-project004.netlify.app",
   starrprep: "https://starrprep.vercel.app",
   barbershop: "https://natecodex-project003.netlify.app",
 };
