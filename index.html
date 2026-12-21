@@ -44,7 +44,7 @@
           </p>
           <div class="actions">
             <a class="btn hand" href="#contact">Work with me!</a>
-            <a class="text-link" href="#projects">See my projects</a>
+            <a class="btn hand" href="#projects">See my projects</a>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -160,20 +160,50 @@
 
       <section class="section" id="contact">
         <h2 class="title">Contact Me</h2>
-        <form id="contact-form">
+        <form
+          id="contact-form"
+          action="https://formspree.io/f/mrpkyklj"
+          method="POST"
+        >
           <label for="name">Name</label>
-          <input id="name" name="name" autocomplete="name" required />
+          <input
+            id="name"
+            name="name"
+            placeholder="Your name or business name"
+            autocomplete="name"
+            required
+          />
+
           <label for="email">Email</label>
           <input
             id="email"
             name="email"
             type="email"
+            inputmode="email"
+            placeholder="you@example.com"
             autocomplete="email"
             required
           />
+
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
-          <button class="btn light" type="submit">Send via WhatsApp</button>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Tell me about your business and the page you need..."
+            required
+          ></textarea>
+
+          <!-- Spam trap (hidden from real users) -->
+          <input
+            type="text"
+            name="_gotcha"
+            style="display: none"
+            tabindex="-1"
+            autocomplete="off"
+          />
+
+          <button class="btn light" type="submit">Send Email</button>
           <p id="status" role="status"></p>
         </form>
         <a

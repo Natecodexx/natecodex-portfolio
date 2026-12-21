@@ -59,18 +59,37 @@ document.querySelectorAll("[data-demo]").forEach((link) => {
 document.getElementById("whatsapp").href = waLink(
   "Hi Nathaniel, I’d like a website.",
 );
-document.getElementById("contact-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const status = document.getElementById("status");
-  if (!WHATSAPP_NUMBER) {
-    status.textContent = "Messaging isn’t set up yet. Please check back soon.";
-    return;
-  }
-  const data = new FormData(e.target);
-  const text = `Hi Nathaniel, I’m ${data.get("name")} (${data.get("email")}).\n\n${data.get("message")}`;
-  status.textContent =
-    "Opening WhatsApp. Press send there to deliver your message.";
-  window.open(waLink(text), "_blank", "noopener");
-});
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = document.getElementById("status");
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    if (!status) return;
 
-document.getElementById("year").textContent = new Date().getFullYear();
+    if (submitBtn) submitBtn.disabled = true;
+    status.textContent = "Sending…";
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(e.target),
+        headers: { Accept: "application/json" },
+      });
+
+      if (response.ok) {
+        e.target.reset();
+        status.textContent = "Message sent! I’ll reply to your email soon.";
+      } else {
+        const data = await response.json().catch(() => ({}));
+        status.textContent = data.errors
+          ? data.errors.map((err) => err.message).join(", ")
+          : "Couldn’t send right now. Please use WhatsApp below.";
+      }
+    } catch {
+      status.textContent = "Network error. Please use WhatsApp below.";
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
